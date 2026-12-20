@@ -1,0 +1,21 @@
+# web-apps
+
+My browser apps and games. Each one lives in its own folder and runs as static files.
+
+| App | Folder | Notes |
+|---|---|---|
+| Strada: Passo Sera | `strada-passo-sera/` | Mountain-road driving game (WebGL 2, Vite build) |
+| Meridian Drive | `meridian-drive/` | Free-roam BMW M8 drive through Kitano (Three.js, Russian UI) |
+
+## Run one locally
+
+```
+cd strada-passo-sera   # or meridian-drive
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. Opening index.html straight from disk won't work, because the games load their files over HTTP.
+
+## Adding an app
+
+Make a new folder with the app's index.html and files, then add a row to the table above.
