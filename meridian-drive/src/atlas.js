@@ -13,15 +13,15 @@ export const city=(x,z)=>abs(x)<512&&z< -317&&z> -1380
 export const bend=z=>z>=960||z<=-290?0:68*smooth(960,588,z)-113*smooth(537,38,z)+45*smooth(22,-288,z)
 export const mainWidth=z=>5.35+4.65*smooth(260,-310,z)
 export const outer=(z,side)=>side*780+sin(z*.005)*40+sin(z*.009+.47)*23
-export const spot=(x,z)=>city(x,z)?(z< -924?'Синмати':z< -588?'Центр Китано':'Восточная линия'):abs(x)>622?(x>0?'Перевал Асахи':'Рисовые поля'):z>972?'Ферма Аояма':z>410?'Долина Касуми':z>70?'Кедровая роща':z> -335?'Северная трасса':'Холмы Китано'
+export const spot=(x,z)=>city(x,z)?(z< -924?'Shinmachi':z< -588?'Central Kitano':'East Line'):abs(x)>622?(x>0?'Asahi Pass':'Rice Fields'):z>972?'Aoyama Farm':z>410?'Kasumi Valley':z>70?'Cedar Grove':z> -335?'North Highway':'Kitano Hills'
 export const depots=[
- ['Ферма Аояма',16,1100,PI*.5],
- ['Долина Касуми',bend(792)-2.46,792,-.258],
- ['Северная трасса',bend(35)-2.46,35,.018],
- ['Восточная линия',-2.05,-366,0],
- ['Центр Китано',-2.05,-786,0],
- ['Синмати',-148,-973.6,PI*.5],
- ['Перевал Асахи',outer(193,1)-2.24,193,.07]
+ ['Aoyama Farm',16,1100,PI*.5],
+ ['Kasumi Valley',bend(792)-2.46,792,-.258],
+ ['North Highway',bend(35)-2.46,35,.018],
+ ['East Line',-2.05,-366,0],
+ ['Central Kitano',-2.05,-786,0],
+ ['Shinmachi',-148,-973.6,PI*.5],
+ ['Asahi Pass',outer(193,1)-2.24,193,.07]
 ]
 const hash=(x,z)=>{let i=Math.imul(x,312857)^Math.imul(z,179424673);i=Math.imul(i^(i>>>13),0x5bd1e995);return ((i^(i>>>15))>>>0)/4294967296}
 export function noise(x,z){

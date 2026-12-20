@@ -20,11 +20,11 @@ export function controller({world:W,bmw,traffic,camera,audio,settings,notice}){
  function clear(x,z){return !touches(x,z,.307)&&!inCar(x,z,.305)}
  function seat(){
    if(!driving){
-     if(distance()>4.05){notice('Подойдите к BMW');return}
+     if(distance()>4.05){notice('Walk up to the BMW');return}
      driving=true;car.engine=true;audio.cue('enter')
      boom=Infinity;camYaw=car.yaw;tilt=orbit=0;car.speed=0
    }else{
-    if(abs(car.speed)>1.8){notice('Остановите машину, чтобы выйти');return}
+    if(abs(car.speed)>1.8){notice('Stop the car to get out');return}
     let found=false
     for(const [a,b] of [[-1.76,.12],[1.76,.12],[-2.18,.84],[2.18,.84],[0,3.16],[0,-3.25]]){
       const x=car.x+a*cos(car.yaw)+b*sin(car.yaw),z=car.z-a*sin(car.yaw)+b*cos(car.yaw)
@@ -32,7 +32,7 @@ export function controller({world:W,bmw,traffic,camera,audio,settings,notice}){
       walk.x=x;walk.z=z;walk.yaw=Math.atan2(x-car.x,z-car.z);walk.pitch=-.235
       walk.speed=0;found=true;break
     }
-    if(!found){notice('Нет места для выхода');return}
+    if(!found){notice('No room to get out');return}
     driving=false;car.engine=false;car.speed=car.steer=car.gas=car.slip=0;car.braking=false
     audio.cue('exit')
    }
@@ -46,8 +46,8 @@ export function controller({world:W,bmw,traffic,camera,audio,settings,notice}){
    if(code==='KeyC'&&driving){boom=Infinity;cockpit=!cockpit;tilt=orbit=0;camYaw=car.yaw;lastLook=-100}
    if(code==='KeyL')lights=!car.lights
    if(code==='KeyR'&&!driving){const dir=angle(walk.yaw,Math.atan2(walk.x-car.x,walk.z-car.z))
-     const cue=abs(dir)>2.57?'сзади':abs(dir)<.32?'впереди':dir>0?'слева':'справа'
-     notice('BMW M8   ·   '+Math.round(distance())+' м   ·   '+cue)}
+     const cue=abs(dir)>2.57?'behind':abs(dir)<.32?'ahead':dir>0?'left':'right'
+     notice('BMW M8   ·   '+Math.round(distance())+' m   ·   '+cue)}
  }
  function arrival(index){
    const [,x,z,yaw]=depots[index]
@@ -71,7 +71,7 @@ export function controller({world:W,bmw,traffic,camera,audio,settings,notice}){
  }
  function jump(index){
    const target=arrival(index)
-   if(!target){notice('Дорога занята. Попробуйте ещё раз');return false}
+   if(!target){notice('The road is blocked. Try again');return false}
    const {x,z,yaw}=target
    Object.assign(car,{x,z,yaw,speed:0,steer:0,gas:0,slip:0,braking:false,engine:index!==0})
    resetDrive(car);susp=0;lastLook=-100;lastImpact=-2

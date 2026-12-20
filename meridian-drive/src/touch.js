@@ -36,19 +36,19 @@ export function installTouch(api){
     return node
   }
   const top=cluster('top')
-  button(top,'pause','pause','Пауза')
-  const camera=button(top,'KeyC','camera','Сменить камеру')
-  const locate=button(top,'KeyR','find','Найти машину')
-  const lights=button(top,'KeyL','lights','Фары')
+  button(top,'pause','pause','Pause')
+  const camera=button(top,'KeyC','camera','Change camera')
+  const locate=button(top,'KeyR','find','Find car')
+  const lights=button(top,'KeyL','lights','Lights')
   const left=cluster('turn')
-  button(left,'KeyA','left','Влево')
-  button(left,'KeyD','right','Вправо')
+  button(left,'KeyA','left','Left')
+  button(left,'KeyD','right','Right')
   const right=cluster('pedals')
-  const boost=button(right,'ShiftLeft','boost','Нитро',true)
-  const drift=button(right,'Space','drift','Ручник',true)
-  const brake=button(right,'KeyS','brake','Тормоз',true)
-  const gas=button(right,'KeyW','gas','Газ',true)
-  const seat=button(pad,'KeyF','seat','За руль',true)
+  const boost=button(right,'ShiftLeft','boost','Nitro',true)
+  const drift=button(right,'Space','drift','Drift',true)
+  const brake=button(right,'KeyS','brake','Brake',true)
+  const gas=button(right,'KeyW','gas','Gas',true)
+  const seat=button(pad,'KeyF','seat','Drive',true)
   function label(b,text){
     b.lastElementChild.textContent=text
     b.setAttribute('aria-label',text)
@@ -133,10 +133,10 @@ export function installTouch(api){
       pad.classList.toggle('driving',driving)
       camera.hidden=lights.hidden=drift.hidden=!driving
       locate.hidden=driving
-      label(boost,driving?'Нитро':'Бег')
-      label(gas,driving?'Газ':'Вперёд')
-      label(brake,driving?'Тормоз':'Назад')
-      label(seat,driving?'Выйти':'За руль')
+      label(boost,driving?'Nitro':'Run')
+      label(gas,driving?'Gas':'Forward')
+      label(brake,driving?'Brake':'Back')
+      label(seat,driving?'Get out':'Drive')
     }
     const available=driving?Math.abs(g.car.speed)<1.8:g.distance()<=4.05
     if(seat.hidden===available)seat.hidden=!available
@@ -149,10 +149,10 @@ export function installTouch(api){
     if(keys.length){
       for(const row of keys)row.remove()
       for(const [k,t] of [
-        ['Свайп','Осмотреться'],['Два пальца','Изменить дистанцию камеры'],
-        ['Удерживай','Идти или ехать'],['За руль','Подойти к машине и сесть'],
-        ['Тормоз','После остановки ехать назад'],['Нитро','Ускориться'],['Ручник','Войти в занос'],
-        ['Пауза','Карта, погода и настройки']
+        ['Swipe','Look around'],['Two fingers','Change camera distance'],
+        ['Hold','Walk or drive'],['Drive','Walk to the car and get in'],
+        ['Brake','Reverse once stopped'],['Nitro','Speed up'],['Drift','Pull the handbrake to slide'],
+        ['Pause','Map, weather and settings']
       ]){
         const row=document.createElement('div')
         row.className='keyrow'
@@ -161,12 +161,12 @@ export function installTouch(api){
       }
     }
     const sens=panel.querySelector('[data-id="sensitivity"]')
-    if(sens)sens.parentElement.querySelector('span').textContent='Чувствительность обзора'
+    if(sens)sens.parentElement.querySelector('span').textContent='Look sensitivity'
     const screen=panel.querySelector('[data-act="screen"]')
     if(screen&&!document.fullscreenEnabled)screen.hidden=true
   }
   const observer=new MutationObserver(()=>{
-    if(!panel.querySelector('.keyrow')||panel.querySelector('.keyrow kbd')?.textContent!=='Свайп')refreshMenu()
+    if(!panel.querySelector('.keyrow')||panel.querySelector('.keyrow kbd')?.textContent!=='Swipe')refreshMenu()
   })
   observer.observe(panel,{childList:true})
   refreshMenu()

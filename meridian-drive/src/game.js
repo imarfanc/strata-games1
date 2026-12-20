@@ -39,12 +39,12 @@ export async function start(qa){
    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
  }
  resize();window.addEventListener('resize',resize)
- stage('Строим долину')
+ stage('Building the valley')
  const world=makeWorld(),street=roadsides(scene,world)
  const [ground,arch,sky,car,flora,traffic]=await Promise.all([createGround(scene,world),createArchitecture(scene,world),climate(scene,renderer),createBMW(scene),createFlora(scene,world),createTraffic(scene,world)])
  const wake=makeWake(scene),exhaust=makeExhaust(scene,car,audio),brakes=makeBrakes(scene,car,world)
  const probe=makeProbe(renderer,scene,car,arch,ground)
- stage('Настраиваем свет')
+ stage('Setting up the lighting')
  let ui,weather=-1,t=0,full=true,frame=0,last=performance.now(),mark=last,ticks=0,fps=0
  const game=controller({world,bmw:car,traffic,camera,audio,settings,notice:s=>ui.notice(s)})
  function draw(dt=0,force=false){
@@ -71,7 +71,7 @@ export async function start(qa){
    full=false
    ui.sync(dt,fps)
  }
- stage('Готовим объекты вдоль маршрута')
+ stage('Preparing roadside objects')
  const initial=skies[settings.weather]
  sky.select(settings.weather)
  game.pose(0,0,initial,true)

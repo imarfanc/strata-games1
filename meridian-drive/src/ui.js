@@ -21,7 +21,7 @@ const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const get=id=>document.getElementById(id)
 const row=(id,label,ic,tail='',cls='')=>'<button class="row '+cls+'" data-act="'+id+'">'+icon(ic)+'<span>'+label+'</span><small>'+tail+'</small></button>'
 const key=t=>'<kbd>'+t+'</kbd>'
-const heading=(a,b)=>'<button class="back" data-act="back">'+icon('back')+' Назад</button><div class="eyebrow">'+a+'</div><h2>'+b+'</h2>'
+const heading=(a,b)=>'<button class="back" data-act="back">'+icon('back')+' Back</button><div class="eyebrow">'+a+'</div><h2>'+b+'</h2>'
 const svgLogo='<svg viewBox="0 0 45 25" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter"><path d="M3 23 14 4l9 16 9-16 10 19"/><path d="M21 5h4"/></svg>'
 export function hud(api){
  const {audio,game:g,settings:s,world:W,resize}=api
@@ -42,30 +42,30 @@ export function hud(api){
   blurb()
   if(p==='root'){
    const init=mode==='intro'
-   panel.innerHTML='<div class="eyebrow"><i></i>КИТАНО &nbsp; / &nbsp; ЯПОНИЯ</div><h1>MERIDIAN</h1><div class="sub">Свободная поездка</div>'+
-     (init?row('d1','Сразу за руль','auto',key('Enter'),'primary')+row('play','Прогулка пешком','foot'):row('play','Продолжить','play',key('Enter'),'primary'))+
-     row('map','Карта','pin',init?depots[0][0]:spot(g.position.x,g.position.z))+
-     row('climate','Погода',s.weather,skies[s.weather].name)+
-     row('settings','Настройки','sliders')+
-     (isHost?'<button class="quit" data-act="exit">'+icon('power')+'Выйти из игры</button>':'')
+   panel.innerHTML='<div class="eyebrow"><i></i>KITANO &nbsp; / &nbsp; JAPAN</div><h1>MERIDIAN</h1><div class="sub">Free Drive</div>'+
+     (init?row('d1','Start Driving','auto',key('Enter'),'primary')+row('play','Explore on Foot','foot'):row('play','Continue','play',key('Enter'),'primary'))+
+     row('map','Map','pin',init?depots[0][0]:spot(g.position.x,g.position.z))+
+     row('climate','Weather',s.weather,skies[s.weather].name)+
+     row('settings','Settings','sliders')+
+     (isHost?'<button class="quit" data-act="exit">'+icon('power')+'Quit game</button>':'')
   }else if(p==='climate'){
-   panel.innerHTML=heading('ОКРУЖЕНИЕ','Погода')+skies.map(({name},i)=>row('w'+i,name,i,s.weather===i?icon('check'):'',s.weather===i?'active':'')).join('')+
-    '<p class="foot">Выбери погоду, чтобы сразу увидеть её на карте.</p>'
+   panel.innerHTML=heading('ENVIRONMENT','Weather')+skies.map(({name},i)=>row('w'+i,name,i,s.weather===i?icon('check'):'',s.weather===i?'active':'')).join('')+
+    '<p class="foot">Pick the weather to see it in the world right away.</p>'
   }else if(p==='map'){
-   const tip='Выбери точку старта. BMW переместится вместе с тобой.'
-   panel.innerHTML=heading('КИТАНО','Карта')+'<div class="mapList">'+depots.map(([name],i)=>'<button class="row" data-act="d'+i+'"><em>0'+(i+1)+'</em><span>'+name+'</span>'+icon('play')+'</button>').join('')+'</div><p class="foot">'+tip+'</p><div id="chart"><canvas width="680" height="916"></canvas></div>'
+   const tip='Pick a starting point. The BMW moves with you.'
+   panel.innerHTML=heading('KITANO','Map')+'<div class="mapList">'+depots.map(([name],i)=>'<button class="row" data-act="d'+i+'"><em>0'+(i+1)+'</em><span>'+name+'</span>'+icon('play')+'</button>').join('')+'</div><p class="foot">'+tip+'</p><div id="chart"><canvas width="680" height="916"></canvas></div>'
    drawMap()
   }else if(p==='settings'){
    const bar=(k,title,lo,hi)=>'<label><span>'+title+'</span><output>'+Math.round(s[k]*100)+'%</output><input aria-label="'+title+'" type="range" data-id="'+k+'" min="'+lo+'" max="'+hi+'" value="'+Math.round(s[k]*100)+'"></label>'
-   panel.innerHTML=heading('MERIDIAN','Настройки')+'<div class="quality">'+['Легко','Высоко','Ультра'].map((t,i)=>'<button class="'+(s.quality===i?'active':'')+'" data-act="q'+i+'">'+t+'</button>').join('')+'</div>'+
-    bar('ev','Яркость',60,165)+bar('sensitivity','Мышь',15,190)+bar('blur','Размытие',0,100)+bar('volume','Звук',0,100)+
-    row('stats','Показывать FPS','sliders',s.showFps?'Да':'Нет')+row('screen','Полный экран','play',key('F11'))+row('keys','Управление','auto')
+   panel.innerHTML=heading('MERIDIAN','Settings')+'<div class="quality">'+['Low','High','Ultra'].map((t,i)=>'<button class="'+(s.quality===i?'active':'')+'" data-act="q'+i+'">'+t+'</button>').join('')+'</div>'+
+    bar('ev','Brightness',60,165)+bar('sensitivity','Mouse',15,190)+bar('blur','Blur',0,100)+bar('volume','Sound',0,100)+
+    row('stats','Show FPS','sliders',s.showFps?'Yes':'No')+row('screen','Full screen','play',key('F11'))+row('keys','Controls','auto')
    for(const o of panel.querySelectorAll('input'))o.oninput=()=>{
     s[o.dataset.id]=o.value/100;o.previousElementSibling.value=o.value+'%';audio.volume(s.volume);dirty=true;save()
    }
   }else if(p==='keys'){
-   panel.innerHTML=heading('MERIDIAN','Управление')+[
-    ['W A S D','Движение'],['Мышь','Осмотреться'],['Shift','Бег или нитро за рулём'],['F','Сесть в BMW или выйти'],['C','Сменить камеру'],['Колесо','Расстояние до машины'],['Пробел','Ручной тормоз'],['L','Фары'],['M','Карта и переезд'],['P','Погода'],['R','Расстояние до BMW'],['H','Скрыть интерфейс'],['Esc','Пауза']
+   panel.innerHTML=heading('MERIDIAN','Controls')+[
+    ['W A S D','Move'],['Mouse','Look around'],['Shift','Run, or nitro when driving'],['F','Get in or out of the BMW'],['C','Change camera'],['Wheel','Camera distance from the car'],['Space','Handbrake'],['L','Lights'],['M','Map and fast travel'],['P','Weather'],['R','Distance to the BMW'],['H','Hide interface'],['Esc','Pause']
    ].map(([k,t])=>'<div class="keyrow">'+key(k)+t+'</div>').join('')
   }
  }
@@ -120,8 +120,8 @@ export function hud(api){
     if(isHost)window.chrome.webview.postMessage('fullscreen-toggle')
     else if(document.fullscreenEnabled){
       const request=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-      request?.catch(()=>notice('Полный экран недоступен'))
-    } else notice('Полный экран недоступен')
+      request?.catch(()=>notice('Full screen is unavailable'))
+    } else notice('Full screen is unavailable')
   }
   if(id==='stats'){s.showFps=!s.showFps;save();open('settings')}
   if(id==='exit')window.chrome?.webview?.postMessage('exit')
@@ -138,10 +138,10 @@ export function hud(api){
   hold-=dt
   if(hold<=0)note.classList.remove('up')
   set(area,icon('pin')+spot(g.position.x,g.position.z))
-  set(action,(!drive&&g.distance()<=4.05)?key('F')+' Сесть за руль':drive&&Math.abs(g.car.speed)<1.8?key('F')+' Выйти из машины':'')
-  set(read,drive?'<b>'+Math.round(Math.abs(g.car.speed)*3.6)+'</b> км/ч &nbsp; '+(g.car.speed<-.15?'R':Math.abs(g.car.speed)<.2?'P':'D'+g.car.gear)+
-   '<span class="charge'+(g.car.boosting?' active':'')+'"><i style="width:'+Math.round(g.car.nitro*100)+'%"></i></span><small>'+(document.documentElement.classList.contains('touch-play')?'':'SHIFT &nbsp; ')+'НИТРО &nbsp; '+Math.round(g.car.nitro*100)+'%</small>':'')
-  set(get('hint'),drive?key('Shift')+' Нитро '+key('C')+' Камера '+key('L')+' Фары '+key('M')+' Карта '+key('Esc')+' Меню':key('WASD')+' Движение '+key('Shift')+' Бег '+key('M')+' Карта '+key('Esc')+' Меню')
+  set(action,(!drive&&g.distance()<=4.05)?key('F')+' Get in':drive&&Math.abs(g.car.speed)<1.8?key('F')+' Get out':'')
+  set(read,drive?'<b>'+Math.round(Math.abs(g.car.speed)*3.6)+'</b> km/h &nbsp; '+(g.car.speed<-.15?'R':Math.abs(g.car.speed)<.2?'P':'D'+g.car.gear)+
+   '<span class="charge'+(g.car.boosting?' active':'')+'"><i style="width:'+Math.round(g.car.nitro*100)+'%"></i></span><small>'+(document.documentElement.classList.contains('touch-play')?'':'SHIFT &nbsp; ')+'NITRO &nbsp; '+Math.round(g.car.nitro*100)+'%</small>':'')
+  set(get('hint'),drive?key('Shift')+' Nitro '+key('C')+' Camera '+key('L')+' Lights '+key('M')+' Map '+key('Esc')+' Menu':key('WASD')+' Move '+key('Shift')+' Run '+key('M')+' Map '+key('Esc')+' Menu')
   get('hint').style.opacity=(now<11||drive&&Math.abs(g.car.speed)<4)?1:0
  }
  app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)command(b.dataset.act)})

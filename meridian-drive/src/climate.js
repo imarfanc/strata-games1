@@ -5,12 +5,12 @@ import {E} from './ground.js'
 import {PI,rand} from './atlas.js'
 
 export const skies=[
- {name:'После дождя',file:0,wind:1.04,rain:0,wet:.81,night:0,sun:2.39,sky:.391,env:.511,fill:1.77,tone:1.05,light:0xfff2d9,fog:0x9ca8b7,density:.000691,angle:2.53},
- {name:'Ясно',file:1,wind:.48,rain:0,wet:.09,night:0,sun:5.3,sky:.63,env:.61,fill:1.56,tone:1.075,light:0xffdeb1,fog:0xabc8d9,density:.00049,angle:1.97},
- {name:'Закат',file:2,wind:.62,rain:0,wet:.39,night:.23,sun:3.2,sky:.573,env:.41,fill:1.18,tone:1.13,light:0xffb264,fog:0xe7b098,density:.00092,angle:2.47},
- {name:'Ливень',file:0,wind:1.54,rain:1,wet:1,night:.24,sun:.62,sky:.243,env:.35,fill:1.15,tone:.93,light:0xd1e0ff,fog:0x8996a5,density:.0037,angle:1.92},
- {name:'Туман',file:0,wind:.39,rain:0,wet:.71,night:.08,sun:.73,sky:.32,env:.38,fill:1.73,tone:1,light:0xffecda,fog:0xc7cac9,density:.0094,angle:1},
- {name:'Синий час',file:2,wind:.7,rain:0,wet:.88,night:1,sun:.36,sky:.135,env:.19,fill:.52,tone:1.04,light:0xb5caff,fog:0x435571,density:.00188,angle:3.16}
+ {name:'After Rain',file:0,wind:1.04,rain:0,wet:.81,night:0,sun:2.39,sky:.391,env:.511,fill:1.77,tone:1.05,light:0xfff2d9,fog:0x9ca8b7,density:.000691,angle:2.53},
+ {name:'Clear',file:1,wind:.48,rain:0,wet:.09,night:0,sun:5.3,sky:.63,env:.61,fill:1.56,tone:1.075,light:0xffdeb1,fog:0xabc8d9,density:.00049,angle:1.97},
+ {name:'Sunset',file:2,wind:.62,rain:0,wet:.39,night:.23,sun:3.2,sky:.573,env:.41,fill:1.18,tone:1.13,light:0xffb264,fog:0xe7b098,density:.00092,angle:2.47},
+ {name:'Downpour',file:0,wind:1.54,rain:1,wet:1,night:.24,sun:.62,sky:.243,env:.35,fill:1.15,tone:.93,light:0xd1e0ff,fog:0x8996a5,density:.0037,angle:1.92},
+ {name:'Fog',file:0,wind:.39,rain:0,wet:.71,night:.08,sun:.73,sky:.32,env:.38,fill:1.73,tone:1,light:0xffecda,fog:0xc7cac9,density:.0094,angle:1},
+ {name:'Blue Hour',file:2,wind:.7,rain:0,wet:.88,night:1,sun:.36,sky:.135,env:.19,fill:.52,tone:1.04,light:0xb5caff,fog:0x435571,density:.00188,angle:3.16}
 ]
 function rainfall(scene){
  const r=rand(2273),n=3100,p=new Float32Array(n*6)

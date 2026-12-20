@@ -25,7 +25,7 @@ export function mouseLook(api,isPlaying,notice,onUnlock){
         await el.requestPointerLock()
       }
     }catch{
-      if(token===request&&isPlaying())notice('Щёлкните в окне игры для захвата мыши')
+      if(token===request&&isPlaying())notice('Click the game window to capture the mouse')
     }finally{
       if(token===request)awaiting=false
     }
