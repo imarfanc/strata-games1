@@ -2,10 +2,10 @@
 
 My browser apps and games. Each one lives in its own folder and runs as static files.
 
-| App | Folder | Notes |
-|---|---|---|
-| Strada: Passo Sera | `strada-passo-sera/` | Mountain-road driving game (WebGL 2, Vite build) |
-| Meridian Drive | `meridian-drive/` | Free-roam BMW M8 drive through Kitano (Three.js, Russian UI) |
+| App | Play | Folder | Notes |
+|---|---|---|---|
+| Strada: Passo Sera | [Play](https://imarfanc.github.io/strata-games1/strada-passo-sera/) | `strada-passo-sera/` | Mountain-road driving game (WebGL 2, Vite build) |
+| Meridian Drive | [Play](https://imarfanc.github.io/strata-games1/meridian-drive/) | `meridian-drive/` | Free-roam BMW M8 drive through Kitano (Three.js) |
 
 ## Run one locally
 
@@ -18,4 +18,4 @@ Then open http://localhost:8000. Opening index.html straight from disk won't wor
 
 ## Adding an app
 
-Make a new folder with the app's index.html and files, then add a row to the table above.
+Make a new folder with the app's index.html and files, then add a row to the table above. Once pushed to `main`, it goes live at `https://imarfanc.github.io/strata-games1/<folder>/`.
