@@ -1,4 +1,4 @@
-# web-apps
+# strata-games1
 
 My browser apps and games. Each one lives in its own folder and runs as static files.
 
