@@ -6,6 +6,8 @@ My browser apps and games. Each one lives in its own folder and runs as static f
 |---|---|---|---|
 | Strada: Passo Sera | [Play](https://imarfanc.github.io/strata-games1/strada-passo-sera/) | `strada-passo-sera/` | Mountain-road driving game (WebGL 2, Vite build) |
 | Meridian Drive | [Play](https://imarfanc.github.io/strata-games1/meridian-drive/) | `meridian-drive/` | Free-roam BMW M8 drive through Kitano (Three.js) |
+| EMPTY | [Play](https://imarfanc.github.io/strata-games1/empty/) | `empty/` | First-person walk through a night garden of memories (Three.js) |
+| Everything Eater | [Play](https://imarfanc.github.io/strata-games1/everything-eater/) | `everything-eater/` | Eat, grow and evolve from microbe to galaxy (Three.js, single file) |
 
 ## Run one locally
 
