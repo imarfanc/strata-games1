@@ -9,6 +9,7 @@ My browser apps and games. Each one lives in its own folder and runs as static f
 | EMPTY | [Play](https://imarfanc.github.io/strata-games1/empty/) | `empty/` | First-person walk through a night garden of memories (Three.js) |
 | Everything Eater | [Play](https://imarfanc.github.io/strata-games1/everything-eater/) | `everything-eater/` | Eat, grow and evolve from microbe to galaxy (Three.js, single file) |
 | Poppy Dash | [Play](https://imarfanc.github.io/strata-games1/poppy-dash/) | `poppy-dash/` | Pixel-art side-scrolling platformer (canvas, single file) |
+| Skyline Run | Private only | `skyline-run/` | Night expressway driving in a Ford Mustang GT-R (Three.js). Some car models may not be redistributed, see its `CREDITS.txt` files |
 
 ## Run one locally
 
